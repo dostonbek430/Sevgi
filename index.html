@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uzoqdan bitta yurak</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--tun:#2a1030;--olxori:#451a4a;--yurak:#ff4d6d;--oq:#fff1ee;--tilla:#ffc977}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 35%,var(--olxori),var(--tun) 70%);color:var(--oq);font-family:Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:420px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:28px;font-weight:600;line-height:1.25;margin-bottom:8px}
+p{line-height:1.6}
+[hidden]{display:none!important}
+input,textarea{width:100%;margin-top:12px;padding:13px 14px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff12;color:var(--oq);font:16px Lora,serif}
+textarea{min-height:110px;resize:vertical}
+::placeholder{color:#fff1ee99}
+button.tugma{width:100%;margin-top:14px;padding:14px;border:0;border-radius:30px;background:var(--yurak);color:#2a0712;font:600 16px Lora,serif;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tilla);outline-offset:3px}
+.link{margin-top:18px;padding:14px;border-radius:14px;background:#ffffff10;text-align:left}
+.link small{display:block;word-break:break-all;opacity:.7;margin-top:6px}
+#holat{min-height:26px;color:var(--tilla);margin-top:6px}
+#yurak{display:block;width:260px;height:240px;margin:18px auto;background:none;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#yurak svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.yarim{fill:#ffffff14;stroke:var(--yurak);stroke-width:2;transition:transform .6s,fill .4s}
+.bor{fill:var(--yurak)}
+.chap{transform:translateX(-12px)}
+.ong{transform:translateX(12px)}
+.butun .yarim{transform:translateX(0);fill:var(--yurak)}
+.butun svg{animation:urish 1s infinite;filter:drop-shadow(0 0 24px var(--yurak))}
+@keyframes urish{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.09)}}
+#xat{font-size:19px;min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pastki{margin-top:24px;font-style:italic;color:var(--tilla)}
+#sinov{margin-top:16px;font-size:13px;opacity:.7}
+.uchar{position:fixed;bottom:-30px;color:var(--yurak);pointer-events:none;animation:uch 3s linear forwards}
+@keyframes uch{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.butun svg{animation:none}.uchar{display:none}}
+select{width:100%;margin-top:12px;padding:13px;border-radius:12px;border:1px solid #ffffff40;background:var(--olxori);color:var(--oq);font:16px Lora,serif}
+#masofa{width:100%;margin-top:18px;overflow:visible}
+#yol{fill:none;stroke:var(--yurak);stroke-width:2;stroke-dasharray:5 5}
+#kirish select,#yaratish textarea{margin-top:12px}
+#musiqa{background:none;border:1px solid var(--tilla);color:var(--tilla);border-radius:30px;padding:9px 18px;margin-top:14px;font:15px Lora,serif}
+#chat{margin-top:28px;text-align:left}
+#chat h2{font-size:20px;font-weight:600;text-align:center}
+#xabarlar{height:260px;overflow-y:auto;margin-top:12px;padding:10px;border-radius:14px;background:#ffffff10;display:flex;flex-direction:column;gap:8px}
+.x{max-width:80%;padding:8px 12px;border-radius:14px;background:#ffffff22;align-self:flex-start;overflow-wrap:anywhere}
+.x.meniki{align-self:flex-end;background:var(--yurak);color:#2a0712}
+.x small{display:block;font-size:11px;opacity:.7}
+#yozuv{display:flex;gap:8px;margin-top:8px}
+#yozuv input{margin:0;flex:1;min-width:0}
+#yozuv button{border:0;border-radius:12px;padding:0 16px;background:var(--yurak);color:#2a0712;font:600 15px Lora,serif}
+.vn{fill:var(--oq);font:7px Lora,serif;text-anchor:middle;pointer-events:none}
+#boshqaruv{display:flex;gap:8px;justify-content:center}
+#boshqaruv button{background:var(--tun);border:1px solid var(--tilla);color:var(--tilla);border-radius:30px;padding:9px 18px;font:15px Lora,serif}
+#plus,#minus{display:none}
+#xq.toliq{position:fixed;inset:0;z-index:20;background:var(--tun);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px calc(16px + env(safe-area-inset-bottom))}
+#xq.toliq #masofa{flex:1;min-height:0;height:100%;margin:0;overflow:hidden;touch-action:none;cursor:grab}
+#xq.toliq #plus,#xq.toliq #minus{display:block}
+nav{display:flex;gap:6px;margin-top:16px}
+nav button{flex:1;background:#ffffff10;border:1px solid #ffffff30;color:var(--oq);border-radius:12px;padding:10px 2px;font:13px Lora,serif}
+nav button.faol{background:var(--yurak);color:#2a0712;border-color:var(--yurak)}
+.bolim{margin-top:18px}
+.bolim h2{font-size:21px}
+.bolim h3{font-size:17px;margin-top:24px}
+#b-daraxt svg{width:100%}
+.olchov{height:12px;background:#ffffff18;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.olchov div{height:100%;width:0;transition:width .5s}
+#mehr:disabled{opacity:.5}
+.javob{display:block;width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff12;color:var(--oq);font:15px Lora,serif}
+.javob.rost{background:#2f8f5b}
+.javob.yolgon{background:#b3263f}
+#royxat{text-align:left;margin:12px 0 0 20px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="yaratish" hidden>
+  <h1>Uzoqdan bitta yurak</h1>
+  <p>Ikki kishi, ikki link. Yurak faqat ikkalangiz birga bosganda butun bo‘ladi.</p>
+  <textarea id="matn" maxlength="500" placeholder="Sevgi xatingiz"></textarea>
+  <button class="tugma" id="yasash">Linklarni yaratish</button>
+  <p id="xato" role="alert"></p>
+  <div id="linklar"></div>
+</section>
+
+<section id="kirish" hidden>
+  <h1>Kirish</h1>
+  <input id="men" maxlength="30" placeholder="Ismingiz" autocomplete="off">
+  <input id="sen" maxlength="30" placeholder="Sevgan insoningiz ismi" autocomplete="off">
+  <select id="v1" aria-label="Sizning viloyatingiz"></select>
+  <select id="v2" aria-label="Uning viloyati"></select>
+  <button class="tugma" id="kir">Kirish 💗</button>
+  <p id="xato2" role="alert"></p>
+</section>
+
+<section id="sahifa" hidden>
+  <h1 id="salom"></h1>
+  <nav>
+    <button type="button" class="faol" data-b="b-yurak">💗 Yurak</button>
+    <button type="button" data-b="b-chat">💬 Suhbat</button>
+    <button type="button" data-b="b-daraxt">🌳 Daraxt</button>
+    <button type="button" data-b="b-test">❓ Test</button>
+  </nav>
+  <div class="bolim" id="b-yurak">
+  <p id="holat" aria-live="polite"></p>
+  <div id="xq">
+  <svg id="masofa" viewBox="-6 -6 332 222" role="img" aria-label="O‘zbekiston xaritasi">
+    <path d="M292.1 139.7L291.6 141.8L290.1 141.2L290.2 140.5L292.1 139.7ZM296.3 133.0L296.2 133.6L293.1 133.3L292.0 135.0L290.5 135.9L289.3 133.1L288.6 134.5L287.3 134.4L285.8 133.0L284.4 132.2L282.9 132.1L282.4 131.5L281.4 132.9L278.7 132.7L276.9 133.6L270.8 134.5L270.0 134.0L268.9 131.0L266.1 130.5L266.4 129.6L265.8 128.2L268.1 127.0L269.0 125.8L272.8 122.8L274.3 121.4L275.6 121.2L276.4 120.5L280.0 120.8L278.9 122.4L282.7 124.3L285.2 121.9L288.4 120.5L289.5 122.3L289.9 121.9L292.4 122.5L293.8 124.2L297.3 124.8L298.0 124.3L300.2 125.7L300.3 128.2L297.9 129.0L297.4 130.4L295.3 131.7L295.3 132.4L296.3 133.0ZM277.9 135.5L279.7 137.8L282.2 138.3L280.9 139.5L281.7 141.8L280.7 142.2L279.5 142.4L278.8 141.7L277.9 142.2L278.5 139.6L277.6 139.2L276.8 137.5L277.3 135.9L277.9 135.5ZM282.3 85.6L282.1 86.6L277.3 89.4L274.9 89.7L274.3 92.5L271.2 93.2L268.6 95.7L267.7 97.5L262.0 101.4L263.1 102.6L265.6 102.9L268.0 105.0L266.6 107.4L267.4 108.6L266.8 110.1L267.7 111.6L267.7 114.6L266.0 114.1L265.5 116.7L264.5 117.9L259.5 120.9L255.7 122.1L253.6 124.0L250.3 120.5L248.9 119.8L247.0 120.9L246.6 124.8L244.6 125.5L246.7 131.0L246.5 132.2L244.8 132.1L246.2 134.6L244.6 134.9L242.3 134.1L242.6 132.8L242.2 131.6L243.2 128.2L242.7 127.0L243.1 126.8L242.3 126.6L243.2 125.0L242.2 125.1L242.6 124.4L241.9 123.3L240.8 123.4L241.0 122.6L239.9 122.8L240.1 122.1L239.1 121.4L238.9 120.5L236.8 118.7L236.1 118.7L234.5 116.1L235.6 115.3L236.8 112.8L238.0 112.2L238.7 111.1L241.5 109.8L241.7 105.7L243.3 105.3L244.9 103.7L248.3 103.3L248.2 101.6L252.4 98.6L257.7 97.5L261.4 94.7L265.9 89.0L268.0 88.2L269.1 89.9L270.0 90.1L272.8 85.7L274.8 85.8L278.0 83.5L279.1 83.6L282.3 85.6ZM245.4 109.6L247.6 107.6L247.1 106.8L247.3 105.9L245.0 105.1L244.0 106.1L243.4 108.0L245.4 109.6ZM268.0 105.0L271.6 103.4L273.5 106.3L273.5 109.1L274.5 108.9L276.1 110.2L278.2 110.3L280.0 111.1L281.0 112.3L281.5 110.3L282.8 112.2L283.7 111.1L284.9 112.2L285.5 111.0L285.4 106.4L287.3 107.7L288.5 107.0L289.4 104.4L288.7 102.9L289.2 101.7L290.0 101.6L290.1 104.5L290.5 104.0L291.0 104.6L291.4 103.9L293.3 106.6L293.7 110.2L295.7 110.2L296.7 111.1L298.1 110.1L299.0 110.3L299.5 113.9L299.0 117.4L297.1 117.6L293.0 117.0L289.5 117.6L288.4 118.9L288.9 119.9L285.2 121.9L283.1 124.2L278.9 122.4L280.0 120.8L276.4 120.5L273.2 122.4L273.4 121.4L270.7 120.2L270.9 119.4L272.2 120.1L272.3 119.7L267.7 114.6L267.7 111.6L266.8 110.1L267.4 108.6L266.6 107.4L268.0 105.0ZM271.2 116.5L270.7 115.1L269.4 114.6L271.2 116.5ZM302.2 113.2L303.4 114.4L305.0 114.7L305.0 115.7L306.1 116.0L308.2 118.2L312.1 118.3L312.1 119.4L314.5 118.1L315.5 118.9L317.1 119.0L317.2 119.5L315.8 120.8L310.5 123.0L309.9 125.3L308.3 125.3L307.6 126.9L304.3 125.7L303.1 124.4L302.6 124.7L302.8 126.9L303.9 128.2L303.3 129.9L300.0 129.0L300.3 128.7L300.9 128.3L300.3 128.2L299.9 125.5L298.0 124.3L297.3 124.8L293.8 124.2L292.6 122.6L291.5 122.2L289.8 121.9L289.6 122.4L288.4 120.5L288.9 119.9L288.4 118.9L289.5 117.6L291.5 117.1L298.8 117.4L299.7 114.8L301.4 114.4L302.2 113.2ZM242.3 134.1L241.3 133.7L234.3 134.9L234.7 132.5L229.2 133.9L224.5 133.6L224.3 131.8L226.5 126.8L225.6 126.5L225.7 124.8L227.1 124.4L227.4 123.2L231.0 125.1L232.0 124.3L233.8 124.5L233.7 121.9L232.8 121.0L232.9 118.4L233.0 117.1L234.5 116.1L236.1 118.7L237.2 118.9L238.9 120.4L239.1 121.4L240.1 122.1L239.9 122.8L241.0 122.6L240.8 123.4L241.9 123.3L242.6 124.4L242.2 125.1L243.2 125.0L242.3 126.6L243.1 126.8L242.7 127.0L243.2 128.2L242.2 131.6L242.6 132.8L242.3 134.1ZM239.6 135.8L240.5 136.4L240.5 137.8L238.7 137.7L237.5 138.4L236.8 137.4L236.5 137.9L238.7 142.4L237.9 142.7L236.5 139.9L237.0 142.3L236.2 143.8L235.1 142.6L234.3 143.1L234.5 142.0L233.9 141.4L234.5 141.5L234.6 140.5L234.3 138.3L235.3 136.7L239.6 135.8ZM234.3 134.9L233.2 135.4L235.3 136.7L234.2 138.5L234.6 140.5L234.5 141.5L233.9 141.4L234.5 142.0L233.9 143.6L233.6 148.1L231.8 150.0L232.0 150.4L228.7 150.9L217.3 148.6L214.9 150.1L213.5 150.3L213.2 151.9L212.2 152.0L209.7 149.7L209.6 147.6L211.0 146.9L211.2 144.8L213.3 143.9L212.9 141.4L212.6 140.9L205.4 139.4L204.6 137.7L203.1 137.7L203.0 136.3L203.7 135.1L202.4 133.1L202.4 128.7L202.0 127.7L197.2 127.3L200.5 120.4L199.8 117.7L197.4 116.4L197.0 112.9L197.4 112.2L199.7 111.2L217.9 110.4L219.5 111.1L221.4 110.0L223.2 113.9L224.7 113.3L224.9 114.2L224.4 114.6L224.7 115.8L224.0 118.0L222.4 119.6L223.8 120.1L227.4 123.2L227.1 124.4L225.7 124.9L225.6 126.5L226.5 126.8L224.3 131.8L224.4 133.4L229.2 133.9L234.8 132.5L234.3 134.9ZM212.2 152.0L211.3 156.7L210.7 156.8L205.4 155.6L205.1 156.5L202.6 156.6L201.8 153.9L198.4 153.3L195.1 155.5L192.9 154.1L186.7 156.0L185.4 155.6L185.1 153.8L183.2 152.1L182.1 150.3L181.1 150.4L181.0 151.4L179.9 152.0L172.1 151.8L170.8 149.1L171.5 146.9L170.9 144.7L169.6 142.9L172.0 142.2L172.6 141.2L173.9 141.8L175.4 141.7L176.2 139.2L175.7 138.5L176.7 135.9L183.5 139.0L187.5 138.1L189.1 136.2L187.9 135.8L189.4 132.4L189.2 128.8L189.9 128.1L189.6 126.2L190.6 124.6L192.7 125.3L195.2 124.1L196.5 125.4L196.5 126.5L197.3 127.4L202.0 127.7L202.4 128.7L202.4 133.1L203.7 135.1L203.0 136.3L203.1 137.7L204.6 137.7L205.4 139.4L212.6 140.9L212.9 141.4L213.3 143.9L211.2 144.8L211.0 146.9L209.6 147.6L209.7 149.7L212.2 152.0ZM210.7 156.8L210.6 158.5L211.1 159.0L214.8 159.9L216.6 160.9L216.5 163.8L214.3 164.3L213.6 165.0L214.4 167.7L213.9 171.1L212.4 170.4L211.4 170.9L210.0 173.5L208.5 174.3L207.0 176.1L206.4 178.8L201.9 181.9L201.0 184.1L198.6 186.5L198.0 188.8L197.5 189.1L195.9 187.7L193.3 187.3L191.4 186.3L190.0 184.7L183.5 181.6L181.0 182.8L178.5 182.5L171.1 177.3L166.9 173.3L160.6 170.1L155.7 165.3L158.6 162.5L165.2 159.8L164.4 157.5L166.1 155.5L169.9 152.5L172.1 151.8L179.9 152.0L181.0 151.4L181.5 150.2L182.4 150.4L183.2 152.1L185.1 153.8L185.4 155.6L186.7 156.0L192.9 154.1L195.1 155.5L198.4 153.3L201.8 153.9L202.6 156.6L205.1 156.5L205.4 155.6L210.7 156.8ZM216.5 163.8L219.2 164.5L221.6 163.8L224.4 164.4L225.7 167.6L225.0 168.6L223.8 169.0L223.9 170.5L223.2 171.4L223.5 175.2L224.5 178.1L226.2 180.4L228.6 182.4L229.2 184.1L227.1 189.6L224.8 190.6L223.5 194.2L219.4 199.9L218.8 202.4L219.2 205.3L218.5 208.1L217.9 207.2L215.8 206.6L214.5 207.4L213.4 205.9L211.3 207.4L208.9 208.2L208.0 206.8L206.4 205.9L205.9 204.4L204.2 203.4L198.5 204.4L194.8 203.5L195.8 201.7L194.8 200.0L195.3 193.6L197.6 189.6L198.6 186.5L201.0 184.1L202.1 181.7L204.1 180.8L206.4 178.8L207.0 176.1L208.5 174.3L210.0 173.5L211.5 170.7L212.7 170.4L213.9 171.1L214.4 167.7L213.7 164.8L216.5 163.8ZM58.0 9.2L94.5 32.2L96.8 37.5L111.9 54.0L112.7 54.3L114.7 57.5L115.6 58.4L120.8 59.8L110.0 80.8L109.6 86.2L112.1 91.0L107.5 93.9L120.7 113.0L115.6 115.3L109.7 108.0L107.8 106.6L102.4 105.4L101.4 105.9L100.0 107.9L98.7 107.6L97.3 105.4L95.5 104.8L89.0 99.3L87.4 96.4L85.5 95.9L84.0 93.3L83.6 91.1L80.9 90.4L78.2 91.8L78.4 92.8L78.0 93.6L77.0 92.5L73.9 91.7L73.9 90.7L75.4 90.2L75.1 86.9L76.1 85.9L72.9 83.0L64.9 83.5L63.7 82.5L62.3 82.3L61.5 81.6L61.1 79.2L59.7 77.6L57.2 77.8L55.1 77.1L49.4 71.1L48.5 74.5L46.7 74.6L43.4 73.6L40.9 75.2L41.3 76.0L44.3 77.6L47.6 83.2L45.9 83.4L45.7 81.0L44.6 79.9L42.4 79.0L41.1 79.4L40.1 78.3L38.9 78.3L36.9 80.0L37.5 81.8L36.6 84.1L35.4 84.9L35.9 85.8L35.5 86.1L31.6 86.9L27.3 86.5L25.5 87.3L22.4 91.7L19.3 93.8L19.5 99.1L20.5 101.3L20.6 103.5L21.6 105.3L23.2 105.9L20.8 108.5L1.4 107.1L1.4 17.3L48.4 3.5L58.0 9.2ZM165.4 48.4L166.6 49.0L172.3 55.8L176.9 58.8L182.0 69.0L187.6 66.3L186.7 79.7L186.0 80.6L185.9 90.4L195.0 90.6L195.7 96.8L198.4 110.1L199.7 111.2L197.4 112.2L197.0 112.9L197.4 116.3L197.8 117.0L199.8 117.7L200.5 120.4L197.2 127.3L196.5 126.4L196.5 125.4L195.2 124.1L193.1 125.3L190.8 124.5L190.1 125.0L189.5 126.6L189.9 128.1L189.2 128.8L189.4 132.4L187.9 135.8L189.1 136.5L187.7 138.0L183.5 139.0L176.8 135.8L175.7 138.5L176.2 139.2L175.4 141.7L173.9 141.8L172.6 141.2L172.0 142.2L169.8 142.7L171.5 146.7L170.8 149.1L172.1 151.8L169.9 152.5L169.4 150.6L167.7 149.3L167.0 146.7L164.7 145.4L163.0 145.6L159.8 141.7L161.3 139.0L163.1 137.9L164.2 135.7L165.6 135.2L164.5 133.6L165.1 132.4L164.6 130.8L166.1 130.3L167.7 131.2L169.8 131.2L171.9 126.4L173.6 126.5L174.1 122.0L165.8 121.5L164.5 120.6L163.3 116.1L162.2 117.2L157.9 117.9L157.0 120.5L152.0 119.9L151.2 119.6L150.8 116.6L149.8 115.7L148.7 116.6L146.3 120.9L144.1 121.6L143.0 119.7L137.5 116.3L130.2 113.1L123.6 102.9L122.0 102.9L115.5 105.3L107.5 94.2L112.1 91.0L109.6 86.2L110.0 80.8L120.8 60.1L115.6 58.4L112.7 54.3L134.4 50.7L156.8 52.7L165.4 48.4ZM79.5 96.2L80.0 95.9L79.8 95.2L78.0 93.6L78.4 92.8L78.2 91.8L81.2 90.4L83.6 91.1L84.0 93.3L85.5 95.9L87.4 96.4L89.0 99.3L95.5 104.8L97.3 105.4L98.7 107.6L100.0 107.9L101.4 105.9L102.4 105.4L107.8 106.6L109.7 108.0L112.8 111.5L115.1 115.0L116.6 115.0L119.6 118.4L120.4 120.1L119.5 122.2L115.6 127.0L113.0 121.9L111.9 117.7L111.6 114.6L109.9 111.9L105.8 108.8L101.8 107.6L99.6 110.8L98.3 111.1L95.6 109.5L94.2 109.6L94.0 109.1L93.4 110.0L92.5 109.1L91.2 108.8L83.6 109.6L80.9 107.4L76.6 104.9L76.9 101.9L78.4 100.6L76.3 96.5L77.3 95.5L79.5 96.2ZM152.3 165.2L143.6 159.2L139.4 154.0L123.1 142.1L120.5 139.2L119.9 136.6L120.2 134.6L118.7 128.9L115.6 127.0L119.5 122.2L120.4 120.1L119.6 118.4L116.6 115.0L120.7 112.6L115.5 105.3L122.0 102.9L123.6 102.9L130.2 113.1L137.5 116.3L143.0 119.7L144.1 121.6L146.3 120.9L148.7 116.6L149.8 115.7L150.8 116.6L151.2 119.6L157.0 120.5L157.9 117.9L162.2 117.2L163.6 116.1L164.5 120.6L165.8 121.5L174.1 122.0L173.6 126.5L171.9 126.4L170.4 129.4L169.8 131.2L167.7 131.2L166.1 130.3L164.8 130.6L164.5 131.5L165.1 132.4L164.5 133.6L165.6 135.2L164.2 135.7L163.1 137.9L161.3 139.0L159.8 141.7L163.0 145.6L164.7 145.4L167.0 146.7L167.7 149.3L169.4 150.6L169.9 152.5L164.5 157.3L165.2 159.8L158.6 162.5L155.7 165.3L154.7 164.3L152.3 165.2ZM245.6 105.1L247.3 105.9L247.1 106.8L247.6 107.6L245.4 109.6L244.8 109.4L244.7 108.7L244.4 109.0L243.4 108.0L244.0 106.1L245.6 105.1Z" fill="#ffffff14" stroke="#ffc977" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <text class="vn" x="53.3" y="51.4">Qoraqalpog‘iston</text><text class="vn" x="84.6" y="106.4">Xorazm</text><text class="vn" x="152.6" y="95.4">Navoiy</text><text class="vn" x="137.9" y="135.7">Buxoro</text><text class="vn" x="193.1" y="144.3">Samarqand</text><text class="vn" x="187.6" y="168.7">Qashqadaryo</text><text class="vn" x="211.5" y="190.8">Surxondaryo</text><text class="vn" x="213.3" y="128.4">Jizzax</text><text class="vn" x="235.4" y="123.5">Sirdaryo</text><text class="vn" x="255.6" y="102.7">Toshkent</text><text class="vn" x="240.9" y="107.6">Toshkent sh.</text><text class="vn" x="283.2" y="111.3">Namangan</text><text class="vn" x="304.4" y="121.1">Andijon</text><text class="vn" x="283.2" y="132.1">Farg‘ona</text>
+    <path id="yol" d=""/>
+    <circle id="n1" r="3" fill="#ff4d6d" stroke="#fff1ee" stroke-width="1"/><circle id="n2" r="3" fill="#ff4d6d" stroke="#fff1ee" stroke-width="1"/>
+    <text id="uchyurak" text-anchor="middle" dy="5" style="font-size:13px">💗</text>
+  </svg>
+  <div id="boshqaruv">
+    <button type="button" id="katta">🔍 Xaritani kattalashtirish</button>
+    <button type="button" id="plus" aria-label="Yaqinlashtirish">+</button>
+    <button type="button" id="minus" aria-label="Uzoqlashtirish">−</button>
+  </div>
+  </div>
+  <p id="oraliq"></p>
+  <button id="musiqa" type="button">🎵 Kuyni yoqish</button>
+  <button id="yurak" aria-label="Yurakni bosib turing">
+    <svg viewBox="0 0 200 180">
+      <path id="pchap" class="yarim chap" d="M100 45C85 5 10 5 10 65C10 115 70 140 100 172Z"/>
+      <path id="pong" class="yarim ong" d="M100 45C115 5 190 5 190 65C190 115 130 140 100 172Z"/>
+    </svg>
+  </button>
+  <p id="xat"></p>
+  <p class="pastki">Uchrashuvimizgacha oz vaqt qoldi 🤍</p>
+  </div>
+  <div class="bolim" id="b-chat" hidden>
+  <div id="chat">
+    <h2>Bizning suhbat</h2>
+    <div id="xabarlar" aria-live="polite"></div>
+    <form id="yozuv"><input id="xabar" maxlength="300" placeholder="Xabar yozing" autocomplete="off"><button>Yuborish</button></form>
+  </div>
+  </div>
+  <div class="bolim" id="b-daraxt" hidden>
+    <h2>Bizning daraxt</h2>
+    <svg viewBox="0 0 300 290" aria-label="Mehr daraxti" style="border-radius:18px">
+      <rect width="300" height="290" fill="#ffc4d6"/>
+      <circle cx="252" cy="42" r="34" fill="#ffe08a" opacity=".45"/><circle cx="252" cy="42" r="22" fill="#ffd34d"/>
+      <path d="M0 232Q75 205 150 232T300 228V290H0Z" fill="#9ccf7a"/>
+      <g id="eskilar"></g>
+      <path d="M0 258Q90 244 170 258T300 254V290H0Z" fill="#6fb35a"/>
+      <g id="joriy">
+        <g id="shoxlar" fill="none" stroke="#8a5a3b" stroke-linecap="round"></g>
+        <g id="barglar"></g>
+        <g id="meva" role="button" tabindex="0" aria-label="Mevani ochish" style="cursor:pointer;display:none">
+          <circle cx="188" cy="152" r="18" fill="transparent"/>
+          <path d="M188 134v7" stroke="#5b3a24" stroke-width="2"/>
+          <path d="M188 143C176 134 170 152 178 162Q183 169 188 165Q193 169 198 162C206 152 200 134 188 143Z" fill="#e62e3f" stroke="#fff" stroke-width="1.5"/>
+        </g>
+      </g>
+      <path d="M12 272q-2 -9 -6 -13M12 272q0 -10 1 -16M12 272q3 -8 7 -12M31 269q-2 -9 -6 -13M31 269q0 -10 1 -16M31 269q3 -8 7 -12M50 274q-2 -9 -6 -13M50 274q0 -10 1 -16M50 274q3 -8 7 -12M69 271q-2 -9 -6 -13M69 271q0 -10 1 -16M69 271q3 -8 7 -12M88 268q-2 -9 -6 -13M88 268q0 -10 1 -16M88 268q3 -8 7 -12M107 273q-2 -9 -6 -13M107 273q0 -10 1 -16M107 273q3 -8 7 -12M126 270q-2 -9 -6 -13M126 270q0 -10 1 -16M126 270q3 -8 7 -12M145 275q-2 -9 -6 -13M145 275q0 -10 1 -16M145 275q3 -8 7 -12M164 272q-2 -9 -6 -13M164 272q0 -10 1 -16M164 272q3 -8 7 -12M183 269q-2 -9 -6 -13M183 269q0 -10 1 -16M183 269q3 -8 7 -12M202 274q-2 -9 -6 -13M202 274q0 -10 1 -16M202 274q3 -8 7 -12M221 271q-2 -9 -6 -13M221 271q0 -10 1 -16M221 271q3 -8 7 -12M240 268q-2 -9 -6 -13M240 268q0 -10 1 -16M240 268q3 -8 7 -12M259 273q-2 -9 -6 -13M259 273q0 -10 1 -16M259 273q3 -8 7 -12M278 270q-2 -9 -6 -13M278 270q0 -10 1 -16M278 270q3 -8 7 -12M297 275q-2 -9 -6 -13M297 275q0 -10 1 -16M297 275q3 -8 7 -12" fill="none" stroke="#3f8f4a" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p id="mevaHolat"></p>
+    <p id="sirli" class="link" hidden></p>
+    <p id="yuzgacha"></p>
+    <p id="kim"></p>
+    <p id="meniIsm"></p><div class="olchov"><div id="meniChiziq"></div></div>
+    <p id="uniIsm"></p><div class="olchov"><div id="uniChiziq"></div></div>
+    <button type="button" class="tugma" id="mehr">💧 Mehr berish</button>
+    <p id="vaqt"></p>
+    <p>Kuniga 2 marta: 9:30–12:00 va 18:00–21:00</p>
+    <button type="button" class="javob" id="osish" hidden>Sinov: daraxt o‘sishini ko‘rish</button>
+    <h3>Mevaga sirli xat yashiring</h3>
+    <textarea id="mevaXat" maxlength="500" placeholder="U mevani ochganda o‘qiydigan xat"></textarea>
+    <button type="button" class="tugma" id="saqla">Mevaga yashirish</button>
+    <p id="mevaSaqlandi"></p>
+  </div>
+  <div class="bolim" id="b-test" hidden>
+    <h2>Meni qanchalik bilasan?</h2>
+    <p id="uNatija"></p>
+    <h3>Uning savollari</h3>
+    <div id="yechish"></div>
+    <h3>O‘zim haqimda savol tuzaman</h3>
+    <input id="savol" maxlength="150" placeholder="Savol">
+    <input id="j0" maxlength="60" placeholder="1-javob">
+    <input id="j1" maxlength="60" placeholder="2-javob">
+    <input id="j2" maxlength="60" placeholder="3-javob">
+    <select id="togri" aria-label="To‘g‘ri javob"><option value="0">To‘g‘ri: 1-javob</option><option value="1">To‘g‘ri: 2-javob</option><option value="2">To‘g‘ri: 3-javob</option></select>
+    <button type="button" class="tugma" id="qoshsavol">Savolni qo‘shish</button>
+    <p id="xato3" role="alert"></p>
+    <ol id="royxat"></ol>
+    <button type="button" class="javob" id="tozala">Savollarimni o‘chirish</button>
+  </div>
+  <p id="sinov" hidden>Sinov rejimi: Firebase hali ulanmagan. Yurakni bossangiz, sherigingiz ham bosgandek ko‘rsatiladi.</p>
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ===== FIREBASE SOZLAMALARI: o'zingiznikini shu yerga qo'ying =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCOu6mrmPmXt9PIPUJt6R-tjGjidWURT5c",
+  authDomain: "sevgi-uchun.firebaseapp.com",
+  databaseURL: "https://sevgi-uchun-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "sevgi-uchun",
+  appId: "1:617526513932:web:dd43dbb70d807dc86e3929"
+};
+// ===================================================================
+
+const $ = id => document.getElementById(id);
+
+// Matnni linkka joylash va qayta o'qish
+function yashir(obj){
+  const b = new TextEncoder().encode(JSON.stringify(obj));
+  return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function och(s){
+  const bin = atob(s.replace(/-/g,'+').replace(/_/g,'/'));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+
+const JOYLAR = {
+  'Toshkent shahri':[41.31,69.28],'Toshkent viloyati':[41.02,69.35],'Andijon':[40.78,72.34],
+  'Buxoro':[39.77,64.42],'Farg‘ona':[40.39,71.78],'Jizzax':[40.12,67.84],'Xorazm':[41.55,60.63],
+  'Namangan':[41.00,71.67],'Navoiy':[40.10,65.38],'Qashqadaryo':[38.86,65.79],
+  'Qoraqalpog‘iston':[42.46,59.61],'Samarqand':[39.65,66.96],'Sirdaryo':[40.49,68.78],'Surxondaryo':[37.22,67.28]
+};
+const VILOYATLAR = Object.keys(JOYLAR);
+let data = null;
+try { if (location.hash.length > 1) data = och(location.hash.slice(1)); } catch (e) {}
+
+if (data && data.x && data.k) kirish(); else yaratish();
+window.addEventListener('hashchange', () => location.reload());
+
+function yaratish(){
+  $('yaratish').hidden = false;
+  $('yasash').onclick = () => {
+    const matn = $('matn').value.trim();
+    if (!matn) { $('xato').textContent = 'Sevgi xatini yozing.'; return; }
+    $('xato').textContent = '';
+    const xona = Array.from(crypto.getRandomValues(new Uint8Array(12)), n => n.toString(16).padStart(2,'0')).join('');
+    const asos = location.href.split('#')[0];
+    $('linklar').textContent = '';
+    [['a', 'Sizning linkingiz'], ['b', 'Sevganingiz uchun link']].forEach(([k, nom]) => {
+      const url = asos + '#' + yashir({x:xona, k, m:matn});
+      const quti = document.createElement('div');
+      quti.className = 'link';
+      const b = document.createElement('b'); b.textContent = nom;
+      const s = document.createElement('small'); s.textContent = url;
+      const t = document.createElement('button'); t.className = 'tugma'; t.textContent = 'Nusxa olish';
+      t.onclick = () => navigator.clipboard.writeText(url)
+        .then(() => t.textContent = 'Nusxa olindi')
+        .catch(() => t.textContent = 'Linkni bosib turib nusxalang');
+      quti.append(b, s, t);
+      $('linklar').append(quti);
+    });
+  };
+}
+
+function kirish(){
+  $('kirish').hidden = false;
+  [['v1','Siz qaysi viloyatdasiz?'],['v2','U qaysi viloyatda?']].forEach(([id,nom]) => {
+    $(id).add(new Option(nom, ''));
+    VILOYATLAR.forEach(v => $(id).add(new Option(v, v)));
+  });
+  $('kir').onclick = () => {
+    const i = $('men').value.trim(), s = $('sen').value.trim(), v = $('v1').value, w = $('v2').value;
+    if (!i || !s || !v || !w) { $('xato2').textContent = 'To‘rtala katakni ham to‘ldiring.'; return; }
+    Object.assign(data, {i, s, v, w});
+    $('kirish').hidden = true;
+    sahifa();
+    window.scrollTo(0, 0);
+  };
+}
+
+// Haqiqiy xaritada ikki viloyat orasida yurak uchadi
+function xarita(){
+  const nuqta = ([lat, lon]) => [(lon - 55.9) * 320 / 17.4, (45.7 - lat) * 320 / (17.4 * 0.752)];
+  const a = JOYLAR[data.v], b = JOYLAR[data.w];
+  const [x1, y1] = nuqta(a), [x2, y2] = nuqta(b);
+  const uzun = Math.hypot(x2 - x1, y2 - y1);
+  const d = data.v === data.w
+    ? `M${x1} ${y1}C${x1-35} ${y1-45} ${x1+35} ${y1-45} ${x1} ${y1}`
+    : `M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2 - uzun*0.35 - 12} ${x2} ${y2}`;
+  $('yol').setAttribute('d', d);
+  [['n1',x1,y1],['n2',x2,y2]].forEach(([id,x,y]) => { $(id).setAttribute('cx', x); $(id).setAttribute('cy', y); });
+
+  const rad = g => g * Math.PI / 180;
+  const h = Math.sin(rad(b[0]-a[0])/2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1]-a[1])/2) ** 2;
+  const km = Math.round(12742 * Math.asin(Math.sqrt(h)));
+  $('oraliq').textContent = data.i + ' (' + data.v + ') 💗 ' + data.s + ' (' + data.w + ')' + (km ? ', oramiz taxminan ' + km + ' km' : '');
+
+  const yol = $('yol'), L = yol.getTotalLength();
+  (function uch(t){
+    const p = yol.getPointAtLength(((t || 0) % 4000) / 4000 * L);
+    $('uchyurak').setAttribute('x', p.x);
+    $('uchyurak').setAttribute('y', p.y);
+    requestAnimationFrame(uch);
+  })();
+}
+
+// Xaritani kattalashtirish: tugmalar, barmoq bilan surish va ikki barmoqda yaqinlashtirish
+function zoom(){
+  const svg = $('masofa');
+  let x = -6, y = -6, w = 332;
+  const nuqtalar = new Map();
+  function chiz(){
+    w = Math.min(332, Math.max(50, w));
+    const h = w * 222 / 332;
+    x = Math.min(326 - w, Math.max(-6, x));
+    y = Math.min(216 - h, Math.max(-6, y));
+    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    const k = Math.sqrt(w / 332);
+    joyla(k);
+  }
+  function yaqin(k){
+    const eski = w;
+    w = Math.min(332, Math.max(50, w * k));
+    x += (eski - w) / 2;
+    y += (eski - w) * 222 / 332 / 2;
+    chiz();
+  }
+  $('plus').onclick = () => yaqin(0.7);
+  $('minus').onclick = () => yaqin(1 / 0.7);
+  $('katta').onclick = () => {
+    const toliq = $('xq').classList.toggle('toliq');
+    $('katta').textContent = toliq ? '✕ Yopish' : '🔍 Xaritani kattalashtirish';
+    document.body.style.overflow = toliq ? 'hidden' : '';
+    nuqtalar.clear();
+    x = -6; y = -6; w = 332;
+    chiz();
+  };
+  svg.addEventListener('pointerdown', e => {
+    if (!$('xq').classList.contains('toliq')) return;
+    svg.setPointerCapture(e.pointerId);
+    nuqtalar.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  svg.addEventListener('pointermove', e => {
+    const eski = nuqtalar.get(e.pointerId);
+    if (!eski) return;
+    const boshqa = [...nuqtalar].find(([id]) => id !== e.pointerId);
+    nuqtalar.set(e.pointerId, [e.clientX, e.clientY]);
+    if (boshqa) {
+      const [bx, by] = boshqa[1];
+      const oldin = Math.hypot(eski[0] - bx, eski[1] - by), hozir = Math.hypot(e.clientX - bx, e.clientY - by);
+      if (hozir > 0) yaqin(oldin / hozir);
+    } else {
+      const r = svg.getBoundingClientRect();
+      const birlik = Math.max(w / r.width, w * 222 / 332 / r.height);
+      x -= (e.clientX - eski[0]) * birlik;
+      y -= (e.clientY - eski[1]) * birlik;
+      chiz();
+    }
+  });
+  ['pointerup','pointercancel'].forEach(t => svg.addEventListener(t, e => nuqtalar.delete(e.pointerId)));
+}
+
+// Viloyat nomlari nuqtalar va bir-birining ustiga tushmasligi uchun joylash
+function joyla(k){
+  const nomlar = [...document.querySelectorAll('#masofa .vn')];
+  const qisqa = v => v === 'Toshkent shahri' ? 'Toshkent sh.' : v === 'Toshkent viloyati' ? 'Toshkent' : v;
+  const nuqtalar = ['n1','n2'].map(id => {
+    const c = $(id);
+    c.setAttribute('r', 3 * k);
+    return {x:+c.getAttribute('cx'), y:+c.getAttribute('cy')};
+  });
+  const tanlangan = [qisqa(data.v), qisqa(data.w)];
+  const band = nuqtalar.map(p => ({x:p.x - 4*k, y:p.y - 4*k, width:8*k, height:8*k}));
+  const tegadi = a => band.some(b => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height);
+  nomlar.forEach(t => {
+    if (!t.dataset.x) { t.dataset.x = t.getAttribute('x'); t.dataset.y = t.getAttribute('y'); }
+    t.style.fontSize = 7 * k + 'px';
+  });
+  // Avval tanlangan viloyatlar, keyin qolganlari
+  nomlar.sort((a, b) => tanlangan.includes(b.textContent) - tanlangan.includes(a.textContent));
+  nomlar.forEach(t => {
+    const i = tanlangan.indexOf(t.textContent);
+    const x = i < 0 ? +t.dataset.x : nuqtalar[i].x;
+    const y = i < 0 ? +t.dataset.y : nuqtalar[i].y;
+    const yon = t.getComputedTextLength() / 2 + 6 * k;
+    const joylar = [[0,12],[0,-7],[yon/k,2.5],[-yon/k,2.5],[0,21],[0,-16],[yon/k,12],[-yon/k,-7]];
+    if (i < 0) joylar.unshift([0,0]);
+    let quti;
+    for (const [dx, dy] of joylar) {
+      t.setAttribute('x', x + dx * k);
+      t.setAttribute('y', y + dy * k);
+      quti = t.getBBox();
+      if (!tegadi(quti)) break;
+    }
+    band.push(quti);
+  });
+}
+
+function sahifa(){
+  $('sahifa').hidden = false;
+  $('salom').textContent = data.i + ', bu yurak sizniki va ' + data.s + 'niki';
+
+  const menA = data.k === 'a';
+  const sheriKalit = menA ? 'b' : 'a';
+  $(menA ? 'pchap' : 'pong').classList.add('bor');
+
+  // Har bir tomon xabarning faqat yarmini ko'radi
+  const yarimXat = data.m.split(/(\s+)/)
+    .map((soz, n) => /^\s+$/.test(soz) || (n / 2) % 2 === (menA ? 0 : 1) ? soz : '···')
+    .join('');
+
+  let men = false, sherik = false, onlayn = false, butun = false, yozish, yomgir;
+
+  function chiz(){
+    const yangi = men && sherik;
+    $('holat').textContent = yangi ? 'Yuraklar birlashdi 💗'
+      : sherik ? data.s + ' yurakni bosib turibdi, siz ham bosing'
+      : men ? data.s + ' ham bosishini kuting...'
+      : onlayn ? data.s + ' shu yerda 💗'
+      : 'Yurakni bosib turing';
+    if (yangi === butun) return;
+    butun = yangi;
+    $('yurak').classList.toggle('butun', butun);
+    clearInterval(yozish); clearInterval(yomgir);
+    if (butun) {
+      if (navigator.vibrate) navigator.vibrate([200,100,200]);
+      const harflar = Array.from(data.m);
+      let n = 0;
+      $('xat').textContent = '';
+      yozish = setInterval(() => {
+        $('xat').textContent += harflar[n++] || '';
+        if (n >= harflar.length) clearInterval(yozish);
+      }, 60);
+      yomgir = setInterval(() => {
+        const h = document.createElement('span');
+        h.className = 'uchar';
+        h.textContent = '♥';
+        h.style.left = Math.random() * 95 + 'vw';
+        h.style.fontSize = 14 + Math.random() * 22 + 'px';
+        document.body.append(h);
+        setTimeout(() => h.remove(), 3000);
+      }, 250);
+    } else {
+      $('xat').textContent = yarimXat;
+    }
+  }
+  $('xat').textContent = yarimXat;
+
+  let yubor = () => {};
+  xarita();
+  zoom();
+  joyla(1);
+  kuy();
+
+  function qosh(x){
+    const d = document.createElement('div');
+    d.className = x.kim === data.k ? 'x meniki' : 'x';
+    d.textContent = x.matn;
+    const t = document.createElement('small');
+    t.textContent = new Date(x.vaqt || Date.now()).toLocaleTimeString('uz', {hour:'2-digit', minute:'2-digit', hour12:false});
+    d.append(t);
+    $('xabarlar').append(d);
+    $('xabarlar').scrollTop = $('xabarlar').scrollHeight;
+  }
+  // Sinov rejimida chat: namunaviy javob qaytadi
+  let jonat = matn => {
+    qosh({kim:data.k, matn});
+    setTimeout(() => qosh({kim:sheriKalit, matn:'Men ham seni sog‘indim 🤍 (namunaviy javob)'}), 900);
+    return Promise.resolve();
+  };
+  $('yozuv').onsubmit = e => {
+    e.preventDefault();
+    const matn = $('xabar').value.trim();
+    if (!matn) return;
+    $('xabar').value = '';
+    jonat(matn).catch(() => {
+      $('xabar').value = matn;
+      $('sinov').hidden = false;
+      $('sinov').textContent = 'Xabar ketmadi. Internet va Firebase Rules ni tekshiring.';
+    });
+  };
+
+  if (firebaseConfig.apiKey && firebaseConfig.databaseURL) {
+    if (!window.firebase) {
+      yubor = () => {};
+      $('sinov').hidden = false;
+      $('sinov').textContent = 'Ulanib bo‘lmadi. Internetni tekshirib, sahifani yangilang.';
+    } else {
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+      const suhbat = db.ref('xonalar/' + data.x + '/chat');
+      suhbat.limitToLast(50).on('child_added', s => qosh(s.val()));
+      jonat = matn => suhbat.push({kim:data.k, matn, vaqt:firebase.database.ServerValue.TIMESTAMP});
+      const meniki = db.ref('xonalar/' + data.x + '/' + data.k);
+      const xato = () => {
+        $('sinov').hidden = false;
+        $('sinov').textContent = 'Firebase ruxsat bermadi. Rules bo‘limini tekshiring.';
+      };
+      yubor = () => meniki.set({bosdi: men}).catch(xato);
+      db.ref('.info/connected').on('value', s => {
+        if (s.val()) meniki.onDisconnect().remove().then(yubor).catch(xato);
+      });
+      db.ref('xonalar/' + data.x + '/' + sheriKalit).on('value', s => {
+        const v = s.val();
+        onlayn = !!v;
+        sherik = !!(v && v.bosdi);
+        chiz();
+      }, xato);
+    }
+  } else {
+    $('sinov').hidden = false;
+    yubor = () => setTimeout(() => { sherik = men; chiz(); }, 700);
+  }
+
+  function bos(holat){
+    if (men === holat) return;
+    men = holat;
+    yubor();
+    chiz();
+  }
+
+  const y = $('yurak');
+  y.addEventListener('pointerdown', e => { y.setPointerCapture(e.pointerId); bos(true); });
+  ['pointerup','pointercancel','lostpointercapture','blur'].forEach(t => y.addEventListener(t, () => bos(false)));
+  y.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); bos(true); } });
+  y.addEventListener('keyup', () => bos(false));
+  y.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bos(false); });
+  chiz();
+  bolimlar();
+}
+
+// ===== Bo'limlar, daraxt va test =====
+function bolimlar(){
+  const men = data.k, u = men === 'a' ? 'b' : 'a';
+  const haqiqiy = window.firebase && firebase.apps.length;
+  const xotira = {}, tinglovchi = {};
+  const xato = () => { $('sinov').hidden = false; $('sinov').textContent = 'Saqlanmadi. Internet va Firebase Rules ni tekshiring.'; };
+  const ref = yol => firebase.database().ref('xonalar/' + data.x + '/' + yol);
+  const baza = {
+    tingla(yol, fn){
+      if (haqiqiy) ref(yol).on('value', s => fn(s.val()), xato);
+      else { tinglovchi[yol] = fn; fn(xotira[yol] ?? null); }
+    },
+    yoz(yol, q){
+      if (haqiqiy) ref(yol).set(q).catch(xato);
+      else { xotira[yol] = q; if (tinglovchi[yol]) tinglovchi[yol](q); }
+    },
+    birqosh(yol){
+      if (haqiqiy) ref(yol).transaction(n => (n || 0) + 1).catch(xato);
+      else this.yoz(yol, (xotira[yol] || 0) + 1);
+    }
+  };
+
+  document.querySelectorAll('nav button').forEach(t => t.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('faol', x === t));
+    document.querySelectorAll('.bolim').forEach(b => b.hidden = b.id !== t.dataset.b);
+    $('xabarlar').scrollTop = $('xabarlar').scrollHeight;
+  });
+
+  // --- Daraxt ---
+  const son = {a:0, b:0}, ism = {[men]: data.i, [u]: data.s};
+  const kunlar = {a:{}, b:{}};
+  let farq = 0, band = false;
+  if (haqiqiy) firebase.database().ref('.info/serverTimeOffset').on('value', s => { farq = s.val() || 0; holatDaraxt(); });
+
+  // Shoxlar va barg joylari (har safar bir xil chiqadi)
+  let urug = 7;
+  const tasodif = () => (urug = (urug * 16807) % 2147483647) / 2147483647;
+  const uchlar = [];
+  let shox = '';
+  (function chiz(x, y, burchak, uzun, eni, daraja){
+    const x2 = x + Math.cos(burchak) * uzun, y2 = y + Math.sin(burchak) * uzun;
+    const cx = (x + x2) / 2 + (tasodif() - .5) * uzun * .3, cy = (y + y2) / 2 + (tasodif() - .5) * uzun * .2;
+    shox += `<path d="M${x} ${y}Q${cx} ${cy} ${x2} ${y2}" stroke-width="${eni}"/>`;
+    if (daraja <= 2) uchlar.push([x2, y2], [cx, cy]);
+    if (daraja === 0) return;
+    [-1, 1].forEach(t => chiz(x2, y2, burchak + t * (.35 + tasodif() * .35), uzun * (.72 + tasodif() * .1), eni * .65, daraja - 1));
+    if (daraja > 2 && tasodif() > .4) chiz(x2, y2, burchak + (tasodif() - .5) * .3, uzun * .7, eni * .55, daraja - 2);
+  })(150, 262, -Math.PI / 2, 68, 17, 5);
+  uchlar.sort(() => tasodif() - .5);
+  $('shoxlar').innerHTML = shox;
+
+  function daraxt(){
+    const jami = son.a + son.b;
+    const eski = Math.floor(jami / 100), joriy = jami % 100;
+    // Har bir barg bo'lagi: n-mehr, uchta barg va gul
+    const tojlar = soni => {
+    let barg = '', gul = '';
+    for (let n = 0; n < soni; n++) {
+      const [x, y] = uchlar[n % uchlar.length];
+      // Har bir mehr: uchta barg va bitta gul (gul rangi kim berganini ko'rsatadi)
+      for (let i = 0; i < 3; i++) {
+        const bx = x + Math.sin(n * 7 + i * 3) * 9, by = y + Math.cos(n * 5 + i * 4) * 7;
+        const rang = ['#3f8f4a','#5cab4f','#2f7a44'][(n + i) % 3];
+        barg += `<path d="M0 0Q5 -5 11 0Q5 5 0 0Z" fill="${rang}" transform="translate(${bx} ${by}) rotate(${(n * 67 + i * 115) % 360})"/>`;
+      }
+      const meniki = Math.floor((n + 1) * son[men] / jami) > Math.floor(n * son[men] / jami);
+      const rang = (meniki ? men : u) === 'a' ? '#ff6b8a' : '#ffd27d';
+      gul += `<g transform="translate(${x} ${y})" fill="${rang}">` + [0,72,144,216,288].map(g => `<ellipse cy="-3.2" rx="2.3" ry="3.2" transform="rotate(${g})"/>`).join('') + '<circle r="1.6" fill="#fff6d5"/></g>';
+    }
+    return barg + gul;
+    };
+    $('barglar').innerHTML = tojlar(joriy);
+    // 100 mehrga yetgan daraxtlar orqaga o'tadi (ko'pi bilan 4 tasi ko'rinadi)
+    const joylar = [55, 245, 100, 200];
+    $('eskilar').innerHTML = eski ? joylar.slice(0, Math.min(eski, 4)).map(x =>
+      `<g transform="translate(${x} 232) scale(.5) translate(-150 -262)" opacity=".8"><g fill="none" stroke="#8a5a3b" stroke-linecap="round">${shox}</g>${tojlar(100)}</g>`).join('') : '';
+    // Yangi daraxt kichkinadan boshlab o'sadi
+    const k0 = eski ? .4 + .6 * Math.min(joriy / 40, 1) : 1;
+    $('joriy').setAttribute('transform', `translate(150 262) scale(${k0}) translate(-150 -262)`);
+    $('meva').style.display = eski || joriy >= 30 ? '' : 'none';
+    $('mevaHolat').textContent = eski || joriy >= 30 ? 'Daraxt meva tugdi! Mevani bosing 🍎'
+      : 'Mevagacha ' + (30 - joriy) + ' ta mehr qoldi';
+    $('yuzgacha').textContent = (eski ? eski + ' ta daraxt o‘stirdingiz. ' : '') + 'Yangi daraxtgacha ' + (100 - joriy) + ' mehr';
+    ['meni','uni'].forEach((nom, n) => {
+      const k = n ? u : men;
+      $(nom + 'Ism').textContent = ism[k] + ': ' + son[k];
+      $(nom + 'Chiziq').style.width = (jami ? son[k] / jami * 100 : 0) + '%';
+      $(nom + 'Chiziq').style.background = k === 'a' ? '#ff6b8a' : '#ffd27d';
+    });
+    $('kim').textContent = !jami ? 'Daraxt hali yalang‘och. Birinchi mehrni bering.'
+      : son[men] === son[u] ? 'Ikkalangiz teng mehr beryapsiz 🤍'
+      : (son[men] > son[u] ? ism[men] : ism[u]) + ' ko‘proq mehr beryapti 🌸';
+  }
+
+  // O'zbekiston vaqti (UTC+5): 9:30–12:00 va 18:00–21:00
+  function navbat(){
+    const t = new Date(Date.now() + farq + 5 * 3600000);
+    const d = t.getUTCHours() * 60 + t.getUTCMinutes();
+    const n = d >= 570 && d < 720 ? 1 : d >= 1080 && d < 1260 ? 2 : 0;
+    const keyingi = d < 570 ? 'bugun 9:30 da' : d < 1080 ? 'bugun 18:00 da' : 'ertaga 9:30 da';
+    return {n, kalit: t.toISOString().slice(0, 10) + '_' + n, keyingi};
+  }
+  function holatDaraxt(){
+    const {n, kalit, keyingi} = navbat();
+    const berilgan = !!kunlar[men][kalit];
+    $('mehr').disabled = band || !n || berilgan;
+    $('vaqt').textContent = !n ? 'Keyingi mehr vaqti: ' + keyingi
+      : berilgan ? (n === 1 ? 'Ertalabki' : 'Kechki') + ' mehr berildi 🤍'
+      : 'Hozir mehr berish mumkin (' + (n === 1 ? '12:00' : '21:00') + ' gacha)';
+  }
+  ['a','b'].forEach(k => baza.tingla('mehr/' + k, q => {
+    kunlar[k] = q || {};
+    son[k] = Object.keys(kunlar[k]).length;
+    daraxt(); holatDaraxt();
+  }));
+  setInterval(holatDaraxt, 10000);
+
+  $('mehr').onclick = () => {
+    const {n, kalit} = navbat();
+    if (!n || kunlar[men][kalit]) return holatDaraxt();
+    if (haqiqiy) {
+      band = true; holatDaraxt();
+      ref('mehr/' + men + '/' + kalit).set(true).catch(xato).finally(() => { band = false; holatDaraxt(); });
+    } else baza.yoz('mehr/' + men, {...kunlar[men], [kalit]: true});
+  };
+
+  // Daraxt mevasi: ichida sherik yozgan sirli xat
+  let sirli = '';
+  baza.tingla('meva/' + u, m => { sirli = m || ''; if (!$('sirli').hidden) ochXat(); });
+  baza.tingla('meva/' + men, m => { $('mevaSaqlandi').textContent = m ? 'Sirli xatingiz mevada saqlangan.' : ''; });
+  function ochXat(){
+    $('sirli').hidden = false;
+    $('sirli').textContent = sirli || data.s + ' hali sirli xat yozmagan.';
+  }
+  $('meva').onclick = ochXat;
+  $('meva').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ochXat(); } };
+  $('saqla').onclick = () => {
+    const m = $('mevaXat').value.trim();
+    if (!m) return;
+    baza.yoz('meva/' + men, m);
+    $('mevaXat').value = '';
+  };
+  if (!haqiqiy) baza.yoz('meva/' + u, 'Bu meva sening mehringdan pishdi. Seni juda yaxshi ko‘raman 🤍');
+
+  // Faqat sinov rejimida: daraxt qanday o'sishini ko'rish
+  if (!haqiqiy) {
+    $('osish').hidden = false;
+    $('osish').onclick = () => {
+      [men, u].forEach((k, i) => {
+        const q = {...kunlar[k]};
+        for (let n = 0; n < (i ? 7 : 10); n++) q['sinov' + Object.keys(q).length] = true;
+        baza.yoz('mehr/' + k, q);
+      });
+    };
+  }
+
+
+// --- Meni qanchalik bilasan ---
+  const meniki = [];
+  function royxat(){
+    $('royxat').textContent = '';
+    meniki.forEach((q, n) => {
+      const li = document.createElement('li');
+      li.textContent = q.savol + ' (to‘g‘ri: ' + q.javob[q.togri] + ')';
+      $('royxat').append(li);
+    });
+  }
+  $('qoshsavol').onclick = () => {
+    const savol = $('savol').value.trim();
+    const javob = ['j0','j1','j2'].map(id => $(id).value.trim());
+    if (!savol || javob.some(j => !j)) { $('xato3').textContent = 'Savol va uchala javobni yozing.'; return; }
+    if (meniki.length >= 10) { $('xato3').textContent = 'Ko‘pi bilan 10 ta savol.'; return; }
+    $('xato3').textContent = '';
+    meniki.push({savol, javob, togri: +$('togri').value});
+    ['savol','j0','j1','j2'].forEach(id => $(id).value = '');
+    baza.yoz('test/' + men, meniki);
+    royxat();
+  };
+  $('tozala').onclick = () => { meniki.length = 0; baza.yoz('test/' + men, null); baza.yoz('natija/' + u, null); royxat(); };
+  baza.tingla('test/' + men, q => { meniki.splice(0, meniki.length, ...(q || [])); royxat(); });
+
+  baza.tingla('natija/' + men, n => {
+    $('uNatija').textContent = n === null ? data.s + ' hali testingizni yechmadi.' : data.s + ' sizni ' + n + '% biladi 💗';
+  });
+
+  baza.tingla('test/' + u, savollar => {
+    const joy = $('yechish');
+    joy.textContent = '';
+    if (!savollar || !savollar.length) { joy.textContent = data.s + ' hali savol yozmagan.'; return; }
+    let n = 0, togri = 0;
+    (function keyingi(){
+      joy.textContent = '';
+      const h = document.createElement('p');
+      if (n >= savollar.length) {
+        const foiz = Math.round(togri / savollar.length * 100);
+        h.textContent = 'Siz ' + data.s + 'ni ' + foiz + '% bilasiz: ' + togri + '/' + savollar.length;
+        joy.append(h);
+        baza.yoz('natija/' + u, foiz);
+        return;
+      }
+      const q = savollar[n];
+      h.textContent = (n + 1) + '. ' + q.savol;
+      joy.append(h);
+      q.javob.forEach((matn, i) => {
+        const t = document.createElement('button');
+        t.className = 'javob';
+        t.textContent = matn;
+        t.onclick = () => {
+          joy.querySelectorAll('button').forEach((b, m) => { b.disabled = true; if (m === q.togri) b.classList.add('rost'); });
+          if (i === q.togri) togri++; else t.classList.add('yolgon');
+          setTimeout(() => { n++; keyingi(); }, 1100);
+        };
+        joy.append(t);
+      });
+    })();
+  });
+
+  if (!haqiqiy) baza.yoz('test/' + u, [
+    {savol:'Mening eng yoqtirgan faslim qaysi?', javob:['Bahor','Yoz','Kuz'], togri:0},
+    {savol:'Nimani ko‘proq yaxshi ko‘raman?', javob:['Choy','Kofe','Sharbat'], togri:0}
+  ]);
+}
+
+// Kod orqali chalinadigan sokin kuy (tayyor fayl kerak emas)
+function kuy(){
+  let ctx, taymer, n = 0, yoqiq = false;
+  const akkordlar = [[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
+  function nota(f, davom, kuch){
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(kuch, t + .03);
+    g.gain.exponentialRampToValueAtTime(.001, t + davom);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + davom);
+  }
+  function qadam(){
+    const a = akkordlar[Math.floor(n / 8) % 4];
+    if (n % 8 === 0) nota(a[0] / 2, 3.5, .06);
+    nota(a[[0,1,2,3,2,1,2,1][n % 8]], 1.4, .05);
+    n++;
+  }
+  $('musiqa').onclick = () => {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    yoqiq = !yoqiq;
+    clearInterval(taymer);
+    if (yoqiq) { ctx.resume(); qadam(); taymer = setInterval(qadam, 420); }
+    $('musiqa').textContent = yoqiq ? '🔇 Kuyni o‘chirish' : '🎵 Kuyni yoqish';
+  };
+}
+</script>
+</body>
+</html>
